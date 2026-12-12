@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitOps AI</title>
+<style>
+:root{font-family:Inter,system-ui,Arial;color:#182230;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1000px;margin:40px auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+h1{margin:0;font-size:30px} .muted{color:#64748b}.pill{background:#e0f2fe;color:#0369a1;padding:7px 12px;border-radius:20px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 8px 24px #0f172a0a}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
+button{margin-top:18px;background:#2563eb;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer;width:100%}
+.result{margin-top:15px;padding:14px;background:#eff6ff;border-radius:10px;min-height:48px;white-space:pre-line}
+footer{margin-top:24px;font-size:12px;color:#64748b}
+</style></head>
+<body><main class="wrap">
+<header><div><h1>FitOps AI</h1><div class="muted">Fitness metrics and maintenance calorie estimates</div></div><span class="pill">Version 1 · Live</span></header>
+<div class="grid">
+<section class="card"><h2>BMI calculator</h2><p class="muted">Calculate body mass index from height and weight.</p>
+<label>Weight (kg)</label><input id="bmiWeight" type="number" min="1" max="350" value="70">
+<label>Height (cm)</label><input id="bmiHeight" type="number" min="1" max="250" value="175">
+<button onclick="bmi()">Calculate BMI</button><div class="result" id="bmiResult">Your result will appear here.</div></section>
+<section class="card"><h2>Maintenance calories</h2><p class="muted">Estimate BMR and daily maintenance calories.</p>
+<label>Gender</label><select id="gender"><option value="male">Male</option><option value="female">Female</option></select>
+<label>Age (18–100)</label><input id="age" type="number" min="18" max="100" value="25">
+<label>Weight (kg)</label><input id="weight" type="number" min="1" max="350" value="70">
+<label>Height (cm)</label><input id="height" type="number" min="1" max="250" value="175">
+<label>Activity level</label><select id="activity"><option value="sedentary">Sedentary</option><option value="light">Light</option><option value="moderate" selected>Moderate</option><option value="active">Active</option><option value="very_active">Very active</option></select>
+<button onclick="calories()">Calculate calories</button><div class="result" id="calorieResult">Your result will appear here.</div></section>
+</div>
+<footer>Estimates are educational only and are not medical advice. Maintenance calorie needs vary between individuals.</footer>
+</main>
+<script>
+async function post(path,payload){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.detail||"Request failed");return d}
+async function bmi(){try{const d=await post("/api/bmi",{gender:"male",age:25,weight_kg:+bmiWeight.value,height_cm:+bmiHeight.value,activity:"moderate"});bmiResult.textContent=`BMI: ${d.bmi}\\nCategory: ${d.category}`}catch(e){bmiResult.textContent=e.message}}
+async function calories(){try{const d=await post("/api/calories",{gender:gender.value,age:+age.value,weight_kg:+weight.value,height_cm:+height.value,activity:activity.value});calorieResult.textContent=`BMR: ${d.bmr_kcal} kcal/day\\nMaintenance: ${d.maintenance_kcal} kcal/day\\nMethod: ${d.method}`}catch(e){calorieResult.textContent=e.message}}
+</script></body></html>
