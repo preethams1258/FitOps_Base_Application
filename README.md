@@ -1,10 +1,11 @@
-# FitOps_Base_Application
+# FitOps_With_BodyFat_Feature
 
 A small, containerized FitOps fitness metrics application designed to demonstrate a GitHub Actions CI/CD and DevSecOps workflow.
 
 ## Features
 - BMI calculator
 - Maintenance calorie estimate using Mifflin-St Jeor and activity multipliers
+- Body-fat estimate using the US Navy circumference method
 - Deterministic Scikit-learn regression validation gate used to demonstrate ML validation in CI
 
 
@@ -68,6 +69,7 @@ Gitleaks, Bandit, Trivy filesystem scan, CodeQL, and Dependabot. Review scan fin
 - `GET /api/health`
 - `POST /api/bmi`
 - `POST /api/calories`
+- `POST /api/body-fat`
 - `GET /api/ml/validation`
 
 

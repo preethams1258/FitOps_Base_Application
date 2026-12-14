@@ -1,4 +1,3 @@
-from app.calculations import bmi_result, calorie_result
 from app.calculations import bmi_result, calorie_result, body_fat_result
 
 def test_bmi_known_value():
