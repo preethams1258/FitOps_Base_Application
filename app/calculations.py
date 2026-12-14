@@ -31,21 +31,37 @@ def calorie_result(gender, age, weight_kg, height_cm, activity):
 
 import math
 
-def body_fat_navy(gender, height_cm, neck_cm, waist_cm, hip_cm=None):
-    # US Navy circumference estimate; all dimensions converted to inches.
-    inch = 2.54
-    h, n, w = height_cm/inch, neck_cm/inch, waist_cm/inch
+def body_fat_result(gender, height_cm, waist_cm, neck_cm, hip_cm=None):
+    if gender not in ("male", "female"):
+        raise ValueError("Gender must be male or female")
+
+    if min(height_cm, waist_cm, neck_cm) <= 0:
+        raise ValueError("Measurements must be positive")
+
     if gender == "male":
-        if w <= n:
-            raise ValueError("Waist must be greater than neck for this estimate.")
-        pct = 86.010 * math.log10(w-n) - 70.041 * math.log10(h) + 36.76
+        if waist_cm <= neck_cm:
+            raise ValueError("Waist must be greater than neck")
+        body_fat = (
+            495 / (
+                1.0324
+                - 0.19077 * math.log10(waist_cm - neck_cm)
+                + 0.15456 * math.log10(height_cm)
+            )
+        ) - 450
     else:
-        if hip_cm is None:
-            raise ValueError("Hip measurement is required for the female estimate.")
-        hip = hip_cm/inch
-        if w + hip <= n:
-            raise ValueError("Waist plus hip must be greater than neck.")
-        pct = 163.205 * math.log10(w+hip-n) - 97.684 * math.log10(h) - 78.387
-    return {"estimated_body_fat_percent": round(pct, 1),
-            "method": "US Navy circumference estimate",
-            "note": "Approximation only; not a clinical measurement."}
+        if hip_cm is None or hip_cm <= 0:
+            raise ValueError("Valid hip measurement is required")
+        if waist_cm + hip_cm <= neck_cm:
+            raise ValueError("Invalid measurements")
+        body_fat = (
+            495 / (
+                1.29579
+                - 0.35004 * math.log10(waist_cm + hip_cm - neck_cm)
+                + 0.22100 * math.log10(height_cm)
+            )
+        ) - 450
+
+    return {
+        "body_fat_percentage": round(body_fat, 1),
+        "method": "US Navy circumference method"
+    }

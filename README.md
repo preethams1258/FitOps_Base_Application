@@ -5,8 +5,9 @@ A small, containerized FitOps fitness metrics application designed to demonstrat
 ## Features
 - BMI calculator
 - Maintenance calorie estimate using Mifflin-St Jeor and activity multipliers
+- Body-fat estimate using the US Navy circumference method
 - Deterministic Scikit-learn regression validation gate used to demonstrate ML validation in CI
-- Body-fat estimate using the US Navy circumference method (hip measurement required for female estimate)
+
 
 
 The regression model is trained on synthetic formula-derived data solely to exercise model validation in the pipeline. It is not a clinical model or a substitute for the formula-based calculator.
@@ -68,8 +69,9 @@ Gitleaks, Bandit, Trivy filesystem scan, CodeQL, and Dependabot. Review scan fin
 - `GET /api/health`
 - `POST /api/bmi`
 - `POST /api/calories`
-- `GET /api/ml/validation`
 - `POST /api/body-fat`
+- `GET /api/ml/validation`
+
 
 
 ## Repository separation

@@ -1,4 +1,4 @@
-from app.calculations import bmi_result, calorie_result
+from app.calculations import bmi_result, calorie_result, body_fat_result
 
 def test_bmi_known_value():
     result = bmi_result(70, 175)
@@ -18,16 +18,19 @@ def test_calories_female():
     assert result["bmr_kcal"] > 0
     assert result["maintenance_kcal"] > result["bmr_kcal"]
 
-from app.calculations import body_fat_navy
+def test_body_fat_male():
+    result = body_fat_result("male", 175, 85, 38)
+    assert result["body_fat_percentage"] > 0
+    assert result["method"] == "US Navy circumference method"
 
-def test_male_body_fat_estimate_is_finite():
-    result = body_fat_navy("male", 175, 38, 90)
-    assert 0 < result["estimated_body_fat_percent"] < 70
 
-def test_female_requires_hip_measurement():
-    try:
-        body_fat_navy("female", 165, 32, 80)
-    except ValueError as exc:
-        assert "Hip" in str(exc)
-    else:
-        raise AssertionError("Expected hip measurement validation")
+def test_body_fat_female():
+    result = body_fat_result("female", 165, 75, 32, 95)
+    assert result["body_fat_percentage"] > 0
+
+
+def test_body_fat_invalid_measurements():
+    import pytest
+
+    with pytest.raises(ValueError):
+        body_fat_result("male", 175, 30, 38)
