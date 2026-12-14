@@ -28,4 +28,3 @@ def calorie_result(gender, age, weight_kg, height_cm, activity):
     tdee = bmr * ACTIVITY[activity]
     return {"bmr_kcal": round(bmr), "maintenance_kcal": round(tdee),
             "activity": activity, "method": "Mifflin-St Jeor"}
-

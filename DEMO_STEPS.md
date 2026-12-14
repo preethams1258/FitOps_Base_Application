@@ -8,4 +8,4 @@
 6. Open PR from `dev` to `main`; after approval and checks, merge.
 7. The CD workflow runs automatically on `main` and deploys to the configured Ubuntu host.
 
-This package is the passing baseline/feature application.
+For the failure demo, use this intentionally faulty package, push it to a disposable branch/repository, and show `ML model validation` failing. Do not merge this package to `main`.
