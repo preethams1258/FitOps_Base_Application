@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
-from .calculations import bmi_result, calorie_result
+from .calculations import bmi_result, calorie_result, body_fat_result
 from .ml_validation import validate_model
 
 app = FastAPI(title="FitOps AI", version=os.getenv("APP_VERSION", "1.0.0"))
@@ -40,3 +40,18 @@ def index():
     return FileResponse("frontend/index.html")
 
 app.mount("/assets", StaticFiles(directory="frontend"), name="assets")
+
+
+class BodyFatProfile(BaseModel):
+    gender: str = Field(pattern="^(male|female)$")
+    height_cm: float = Field(gt=0, le=250)
+    waist_cm: float = Field(gt=0, le=250)
+    neck_cm: float = Field(gt=0, le=100)
+    hip_cm: float | None = Field(default=None, gt=0, le=250)
+
+
+@app.post("/api/body-fat")
+def body_fat(p: BodyFatProfile):
+    return body_fat_result(
+        p.gender, p.height_cm, p.waist_cm, p.neck_cm, p.hip_cm
+    )
