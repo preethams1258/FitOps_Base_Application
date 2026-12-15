@@ -34,7 +34,7 @@ def validate_model():
     predictions = model.predict(x_test)
     mae = float(mean_absolute_error(y_test, predictions))
     # Broad, deterministic quality gate for this synthetic demonstration model.
-    threshold = 0.01  # INTENTIONAL DEMO FAULT: forces ML validation failure
+    threshold = 145.0
     passed = bool(np.isfinite(predictions).all() and mae <= threshold
                   and model.n_features_in_ == len(FEATURES))
     return {"passed": passed, "mae_kcal": round(mae, 2),
