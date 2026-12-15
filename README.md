@@ -1,14 +1,13 @@
-# FitOps_With_BodyFat_Feature
+# FitOps_ML_Validation_Fault_Demo
 
 A small, containerized FitOps fitness metrics application designed to demonstrate a GitHub Actions CI/CD and DevSecOps workflow.
 
 ## Features
 - BMI calculator
 - Maintenance calorie estimate using Mifflin-St Jeor and activity multipliers
-- Body-fat estimate using the US Navy circumference method
 - Deterministic Scikit-learn regression validation gate used to demonstrate ML validation in CI
 
-
+- INTENTIONAL DEMO FAULT: ML validation threshold is set to 0.01 kcal MAE, so the ML validation test should fail and block a PR.
 
 The regression model is trained on synthetic formula-derived data solely to exercise model validation in the pipeline. It is not a clinical model or a substitute for the formula-based calculator.
 
@@ -26,7 +25,7 @@ Open http://localhost:8000
 ```bash
 pytest -q
 ```
-
+For the intentional failure demonstration, run `pytest -q tests/test_ml_validation.py`; it is expected to fail at the ML validation gate.
 
 ## Docker
 ```bash
@@ -69,7 +68,6 @@ Gitleaks, Bandit, Trivy filesystem scan, CodeQL, and Dependabot. Review scan fin
 - `GET /api/health`
 - `POST /api/bmi`
 - `POST /api/calories`
-- `POST /api/body-fat`
 - `GET /api/ml/validation`
 
 
